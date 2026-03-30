@@ -1,0 +1,23 @@
+# Chunking pipeline configuration
+
+splitter:
+  strategy: markdown_header          # markdown_header | recursive | semantic
+  headers_to_split_on:
+    - ["#", "H1"]
+    - ["##", "H2"]
+    - ["###", "H3"]
+  fallback:
+    chunk_size: 1000
+    chunk_overlap: 150
+    separators: ["\n## ", "\n### ", "\n\n", "\n", " "]
+
+embedder:
+  provider: openai                   # openai | cohere | huggingface
+  model: text-embedding-3-small
+  dimensions: 1536
+
+vector_store:
+  provider: qdrant                   # qdrant | chroma | pinecone
+  collection: knowledge_base
+  host: localhost
+  port: 6333

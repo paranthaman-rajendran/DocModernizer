@@ -1,0 +1,26 @@
+site_name: Enterprise Knowledge Base
+site_description: Centralized product knowledge repository for GenAI-assisted development
+docs_dir: ../knowledge-base
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+
+plugins:
+  - search
+  - tags
+
+nav:
+  - Home: shared/conventions.md
+  - Shared:
+      - Conventions: shared/conventions.md
+      - Glossary: shared/glossary.md
+  - Applications:
+      - App Name:
+          - Overview: apps/app-name/overview.md
